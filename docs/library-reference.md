@@ -166,7 +166,11 @@ was proposed, which a verified Consent still carries, so reading `dateTime` alon
 verification to the moment it was requested. A `Condition` resolves to `recordedDate`, when the
 diagnosis was recorded, then `onsetDateTime`, then `onsetPeriod.start`. Its onset is when the illness
 began, which FHIR allows to be an estimate and which can fall days before the visit or even after it,
-so reading the onset first dated a diagnosis to the illness instead of to the visit.
+so reading the onset first dated a diagnosis to the illness instead of to the visit. An
+`AllergyIntolerance` follows the same rule: `recordedDate`, then `onsetDateTime`, then
+`lastOccurrence`. A `ServiceRequest` resolves to `authoredOn`, when it was ordered, then
+`occurrenceDateTime`, when the test or procedure is planned to happen, which can be days after the
+order.
 
 It is here because two services need the same answer from the same payload: the Collector Service
 stamps `inbound_event_log.event_time` with it, and the Matcher Service bases a completed step's
